@@ -58,9 +58,5 @@
     "vitest": "^5.1.2"
   },
   "description": "A React starter with Vite, TanStack Router, Query and Form, and shadcn/ui on Base UI, set up for 7Ovr blocks.",
-  "license": "MIT",
-  "engines": {
-    "node": ">=24",
-    "pnpm": ">=12"
-  }
+  "license": "MIT"
 }
