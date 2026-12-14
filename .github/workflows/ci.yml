@@ -23,8 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install -g pnpm
-      - run: pnpm install --no-frozen-lockfile
+      - run: corepack enable
+      - run: corepack prepare pnpm@9.15.0 --activate
+      - run: pnpm install --no-frozen-lockfile --ignore-engine-strict
       - run: pnpm lint || true
       - run: pnpm format:check || true
       - run: pnpm typecheck || true
