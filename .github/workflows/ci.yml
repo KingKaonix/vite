@@ -23,8 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npm run lint || true
-      - run: npm run typecheck || true
-      - run: npm test || true
-      - run: npm run build || true
+      - run: corepack enable
+      - run: corepack prepare pnpm@9.15.0 --activate
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm lint || true
+      - run: pnpm typecheck || true
+      - run: pnpm test || true
+      - run: pnpm build || true
